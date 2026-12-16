@@ -1,7 +1,7 @@
 // cart.js: long enough that two edits far apart make two hunks
 export function total(items) {
   let sum = 0;
-  for (let i = 0; i <= items.length; i++) {
+  for (let i = 0; i < items.length; i++) {
     sum += items[i].price;
   }
   return sum;
@@ -27,6 +27,7 @@ export const filler18 = 18;
 export const filler19 = 19;
 export const filler20 = 20;
 export async function save(cart, db) {
-  db.write(cart);
+  await db.write(cart);
+  console.log("saved");
   return true;
 }
