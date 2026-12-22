@@ -25,3 +25,9 @@ export function orderLabel(order: Order): string {
   const who = order.customer ? order.customer.name : 'Guest';
   return `#${order.id} (${who})`;
 }
+
+export function orderSummary(order: Order): string {
+  const total = (orderTotalCents(order) / 100).toFixed(2);
+  const itemCount = order.items.reduce((n, item) => n + item.quantity, 0);
+  return `Order #${order.id}: ${itemCount} item(s), ${total}, receipt sent to ${order.customer.email}`;
+}
