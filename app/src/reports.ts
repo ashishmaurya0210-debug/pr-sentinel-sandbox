@@ -16,3 +16,17 @@ export function monthlyTotals(orders: Order[], year: number): MonthlyTotal[] {
     .sort(([a], [b]) => a - b)
     .map(([month, totalCents]) => ({ month, totalCents }));
 }
+
+export function monthKey(date: Date): string {
+  const month = String(date.getMonth()).padStart(2, '0');
+  return `${date.getFullYear()}-${month}`;
+}
+
+export function totalsByMonthKey(orders: Order[]): Record<string, number> {
+  const result: Record<string, number> = {};
+  for (const order of orders) {
+    const key = monthKey(order.createdAt);
+    result[key] = (result[key] ?? 0) + orderTotalCents(order);
+  }
+  return result;
+}
