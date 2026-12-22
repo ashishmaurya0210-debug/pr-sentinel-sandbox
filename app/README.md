@@ -9,3 +9,4 @@ Small order-management module used as review material for PR Sentinel.
 - `reports.ts` – monthly sales totals
 - `leaderboard.ts` – customer rankings
 - `access.ts` – permission checks
+- `money.ts` – currency formatting
